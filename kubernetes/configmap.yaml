@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ahmed-cm
+  namespace: ahmed
+data:
+  OWNER_NAME: ahmed

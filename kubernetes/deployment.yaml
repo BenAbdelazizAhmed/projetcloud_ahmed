@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ahmed-validation
+  namespace: ahmed
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app-of: ahmed
+  template:
+    metadata:
+      labels:
+        app-of: ahmed
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          env:
+            - name: OWNER_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: ahmed-cm
+                  key: OWNER_NAME
